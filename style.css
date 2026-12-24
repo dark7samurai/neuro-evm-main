@@ -21,12 +21,25 @@ body {
   font-size: clamp(30px, 6vw, 64px);
   font-weight: 400;
   letter-spacing: 4px;
-  padding: 56px 6vw 40px;
+  padding: 56px 6vw 28px;
+}
+
+.masthead-rule {
+  border-top: 1px solid var(--line);
+  margin: 0 6vw;
+}
+
+.motto {
+  text-align: center;
+  font-size: 17px;
+  letter-spacing: 1.5px;
+  color: var(--fg);
+  margin-top: 24px;
 }
 
 main {
   flex: 1;
-  padding: 0 6vw 48px;
+  padding: 44px 6vw 48px;
   display: flex;
   align-items: flex-start;
   justify-content: center;
