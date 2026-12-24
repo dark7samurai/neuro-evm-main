@@ -3,8 +3,8 @@
   --fg: #e8e6e3;
   --dim: #8a8a86;
   --line: #3a3a38;
-  --sky: #7ec8e3;
-  --sky-dim: rgba(126, 200, 227, .5);
+  --sky: #7DD0EC;
+  --sky-dim: rgba(125, 208, 236, .5);
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
