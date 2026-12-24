@@ -3,6 +3,8 @@
   --fg: #e8e6e3;
   --dim: #8a8a86;
   --line: #3a3a38;
+  --sky: #7ec8e3;
+  --sky-dim: rgba(126, 200, 227, .5);
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -22,18 +24,19 @@ body {
   font-weight: 400;
   letter-spacing: 4px;
   padding: 56px 6vw 24px;
+  color: var(--sky);
 }
 
 .motto {
   text-align: center;
   font-size: 17px;
   letter-spacing: 1.5px;
-  color: var(--fg);
+  color: var(--sky);
   padding-bottom: 26px;
 }
 
 .masthead-rule {
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--sky-dim);
   margin: 0;
 }
 
@@ -54,9 +57,9 @@ main {
 }
 
 /* Цвета проектов */
-.col-lab   { --accent: #c8ccd4; --accent-soft: rgba(200,204,212,.30); } /* серебристый */
-.col-manuf { --accent: #c9a227; --accent-soft: rgba(201,162,39,.30); }  /* золотистый */
-.col-media { --accent: #7ec8e3; --accent-soft: rgba(126,200,227,.30); } /* голубой (пока) */
+.col-lab   { --accent: #c8ccd4; --accent-soft: rgba(200,204,212,.30); }   /* серебристый */
+.col-manuf { --accent: #c9a227; --accent-soft: rgba(201,162,39,.30); }    /* золотистый */
+.col-media { --accent: #f0a5bd; --accent-soft: rgba(240,165,189,.30); }   /* розовый */
 
 .col {
   display: flex;
@@ -66,10 +69,11 @@ main {
   padding: 26px 18px;
   text-decoration: none;
   color: var(--accent);
+  box-shadow: 0 0 14px var(--accent-soft);
   transition: box-shadow .2s;
 }
 
-.col:hover { box-shadow: 0 0 18px var(--accent-soft); }
+.col:hover { box-shadow: 0 0 24px var(--accent-soft); }
 
 /* Старый ЭВМ */
 .evm {
@@ -146,13 +150,13 @@ main {
 }
 
 footer {
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--sky-dim);
   padding: 16px 6vw;
   display: flex;
   justify-content: center;
   gap: 8px;
   font-size: 12px;
-  color: var(--dim);
+  color: var(--sky);
   letter-spacing: 0.5px;
 }
 
@@ -162,14 +166,14 @@ footer span:not(:last-child)::after {
 }
 
 .footer-link {
-  color: var(--dim);
+  color: var(--sky);
   text-decoration: none;
   transition: color .2s;
 }
 
 .footer-link:visited,
 .footer-link:active {
-  color: var(--dim);
+  color: var(--sky);
 }
 
 .footer-link:hover {
