@@ -59,7 +59,7 @@ main {
 /* Цвета проектов */
 .col-lab   { --accent: #c4c4c4; --accent-soft: rgba(196,196,196,.30); }   /* серебристый */
 .col-manuf { --accent: #ffd700; --accent-soft: rgba(255,215,0,.30); }     /* золотистый */
-.col-media { --accent: #f0a5bd; --accent-soft: rgba(240,165,189,.30); }   /* розовый */
+.col-media { --accent: #ff9fb2; --accent-soft: rgba(255,159,178,.30); }   /* розовый */
 
 .col {
   display: flex;
