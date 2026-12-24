@@ -34,7 +34,7 @@ body {
 
 .masthead-rule {
   border-top: 1px solid var(--line);
-  margin: 0 6vw;
+  margin: 0;
 }
 
 main {
