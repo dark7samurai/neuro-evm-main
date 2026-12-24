@@ -1,5 +1,5 @@
 :root {
-  --bg: #0d0d0d;
+  --bg: #000000;
   --fg: #e8e6e3;
   --dim: #8a8a86;
   --line: #3a3a38;
@@ -51,9 +51,9 @@ main {
 .columns {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  gap: 40px;
   width: 100%;
-  max-width: 980px;
+  max-width: 1020px;
 }
 
 /* Цвета проектов */
