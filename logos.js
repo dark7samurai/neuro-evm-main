@@ -154,7 +154,7 @@
   function startRain(canvas) {
     var ctx = canvas.getContext("2d");
     var SKY = "#7DD0EC";
-    var CHARS = "01x0-01+1x01001x";
+    var CHARS = ["✧","✦","✩","✭","✫","★","✯","☀","☼","♡","❤","✿","❀","❆","❄","☯","♠︎","♥︎","♦︎","♣︎","♢","♤","♡","♧","⚛︎","☭","✕","☐","△","𐤏"];
     var WORDS = ["ЛАБОРАТОРИЯ", "МАНУФАКТУРА", "МЕДИА"];
     var FONT = 14;
     var STEP_PX = 22;
@@ -200,7 +200,7 @@
         for (var i = 0; i < 6; i++) {
           var yy = Math.round(c.y) - i * FONT;
           if (yy < -FONT || yy > canvas.height + FONT) continue;
-          var ch = CHARS.charAt(Math.floor(Math.abs(headRow * 7 + ci * 13 + i * 5 + c.seed)) % CHARS.length);
+          var ch = CHARS[Math.floor(Math.abs(headRow * 7 + ci * 13 + i * 5 + c.seed)) % CHARS.length];
           ctx.fillStyle = fade(SKY, alphas[i]);
           ctx.fillText(ch, c.x, yy);
         }
