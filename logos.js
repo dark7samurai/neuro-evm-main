@@ -182,7 +182,7 @@
         cols.push({
           x: x + Math.random() * 8 - 4,
           y: Math.random() * canvas.height,
-          speed: 2.8 + Math.random() * 1.8,
+          speed: 4.2 + Math.random() * 2.0,
           seed: Math.floor(Math.random() * 977)
         });
       }
@@ -218,7 +218,7 @@
         }
       });
       words.forEach(function (w) {
-        w.y += 1.4;
+        w.y += 1.8;
         if (w.y > canvas.height + 6) w.dead = true;
         drawWord(w);
       });
