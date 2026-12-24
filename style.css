@@ -115,6 +115,11 @@ footer span:not(:last-child)::after {
   transition: color .2s;
 }
 
+.footer-link:visited,
+.footer-link:active {
+  color: var(--dim);
+}
+
 .footer-link:hover {
   color: var(--fg);
   text-decoration: underline;
