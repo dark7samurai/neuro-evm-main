@@ -156,24 +156,6 @@
     var SKY = "#7DD0EC";
     var CHARS = ["✧","✦","✩","✭","✫","★","✯","☀","☼","♡","❤","✿","❀","❆","❄","☯","♠︎","♥︎","♦︎","♣︎","♢","♤","♡","♧","⚛︎","☭","✕","☐","△","𐤏","☏","☎︎"];
     var WORDS = ["4","8","15","16","23","42"];
-    var EMOJI = ["🎀","🍓","🍒","🍭","🧁","🐾"];
-
-    var emojiCache = {};
-    function tintedEmoji(ch) {
-      if (emojiCache[ch]) return emojiCache[ch];
-      var ec = document.createElement("canvas");
-      ec.width = 20;
-      ec.height = 20;
-      var ectx = ec.getContext("2d");
-      ectx.font = "15px 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif";
-      ectx.textBaseline = "top";
-      ectx.fillText(ch, 2, 2);
-      ectx.globalCompositeOperation = "source-in";
-      ectx.fillStyle = SKY;
-      ectx.fillRect(0, 0, 20, 20);
-      emojiCache[ch] = ec;
-      return ec;
-    }
     var FONT = 14;
     var STEP_PX = 22;
     var cols = [];
@@ -218,16 +200,9 @@
         for (var i = 0; i < 6; i++) {
           var yy = Math.round(c.y) - i * FONT;
           if (yy < -FONT || yy > canvas.height + FONT) continue;
-          var pool = CHARS.length + EMOJI.length;
-          var pick = Math.floor(Math.abs(headRow * 7 + ci * 13 + i * 5 + c.seed)) % pool;
-          if (pick < CHARS.length) {
-            ctx.fillStyle = fade(SKY, alphas[i]);
-            ctx.fillText(CHARS[pick], c.x, yy);
-          } else {
-            ctx.globalAlpha = alphas[i] * 0.95;
-            ctx.drawImage(tintedEmoji(EMOJI[pick - CHARS.length]), Math.round(c.x) - 3, yy - 3);
-            ctx.globalAlpha = 1;
-          }
+          var ch = CHARS[Math.floor(Math.abs(headRow * 7 + ci * 13 + i * 5 + c.seed)) % CHARS.length];
+          ctx.fillStyle = fade(SKY, alphas[i]);
+          ctx.fillText(ch, c.x, yy);
         }
       });
       words.forEach(function (w) {
