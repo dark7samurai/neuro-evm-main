@@ -169,7 +169,7 @@
     var CHARS = "01x0-01+1x01001x";
     var WORDS = ["ЛАБОРАТОРИЯ", "МАНУФАКТУРА", "МЕДИА"];
     var FONT = 14;
-    var STEP_PX = 34;
+    var STEP_PX = 22;
     var cols = [];
     var words = [];
     var tickCount = 0;
@@ -180,9 +180,9 @@
       cols = [];
       for (var x = STEP_PX / 2; x < canvas.width; x += STEP_PX) {
         cols.push({
-          x: x + Math.random() * 10 - 5,
+          x: x + Math.random() * 8 - 4,
           y: Math.random() * canvas.height,
-          speed: 1.6 + Math.random() * 1.4,
+          speed: 2.8 + Math.random() * 1.8,
           seed: Math.floor(Math.random() * 977)
         });
       }
@@ -192,9 +192,9 @@
       ctx.font = "12px 'PT Mono', 'Courier Prime', monospace";
       var tw = ctx.measureText(w.text).width;
       if (w.x + tw > canvas.width - 8) w.x = canvas.width - tw - 8;
-      ctx.fillStyle = fade(SKY, .55);
+      ctx.fillStyle = fade(SKY, .6);
       ctx.fillText(w.text, w.x, w.y);
-      ctx.fillStyle = fade(SKY, .22);
+      ctx.fillStyle = fade(SKY, .24);
       ctx.fillRect(w.x, w.y + 2, tw, 1);
     }
 
@@ -208,7 +208,7 @@
           c.y = -FONT * Math.floor(Math.random() * 8);
         }
         var headRow = Math.floor(c.y / FONT);
-        var alphas = [.42, .26, .17, .11, .07, .05];
+        var alphas = [.5, .32, .22, .14, .09, .06];
         for (var i = 0; i < 6; i++) {
           var yy = Math.round(c.y) - i * FONT;
           if (yy < -FONT || yy > canvas.height + FONT) continue;
@@ -218,12 +218,12 @@
         }
       });
       words.forEach(function (w) {
-        w.y += 0.9;
+        w.y += 1.4;
         if (w.y > canvas.height + 6) w.dead = true;
         drawWord(w);
       });
       words = words.filter(function (w) { return !w.dead; });
-      if (!words.length && tickCount % 90 === Math.floor(Math.random() * 3)) {
+      if (!words.length && tickCount % 60 === Math.floor(Math.random() * 3)) {
         var text = WORDS[Math.floor(Math.random() * WORDS.length)];
         ctx.font = "12px 'PT Mono', 'Courier Prime', monospace";
         var tw2 = ctx.measureText(text).width;
