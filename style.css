@@ -57,8 +57,8 @@ main {
 }
 
 /* Цвета проектов */
-.col-lab   { --accent: #c8ccd4; --accent-soft: rgba(200,204,212,.30); }   /* серебристый */
-.col-manuf { --accent: #c9a227; --accent-soft: rgba(201,162,39,.30); }    /* золотистый */
+.col-lab   { --accent: #c4c4c4; --accent-soft: rgba(196,196,196,.30); }   /* серебристый */
+.col-manuf { --accent: #ffd700; --accent-soft: rgba(255,215,0,.30); }     /* золотистый */
 .col-media { --accent: #f0a5bd; --accent-soft: rgba(240,165,189,.30); }   /* розовый */
 
 .col {
