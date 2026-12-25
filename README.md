@@ -1,6 +1,12 @@
-НейроЭВМ — зонтик-хаб бренда «Нейро-ЭВМ».
+# Нейро-ЭВМ
 
-Сайт: neuro-evm.ru (GitHub Pages, main/root).
-Входы: Лаборатория (neuro-evm-lab.ru), Мануфактура (neuro-evm-manufactory.ru), Медиа (neuro-evm-media.ru). Журнал — скоро.
+- https://neuro-evm.ru
+- https://нейро-эвм.рф
+- https://neuroevm.ru
+- https://нейроэвм.рф
 
-© 2026 НейроЭВМ
+---
+
+✯ Per Aspera Ad Astra ✯
+
+[dark7samurai](https://github.com/dark7samurai) © 2026 | 18+
