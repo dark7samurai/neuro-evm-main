@@ -8,8 +8,213 @@
 <link rel="icon" type="image/png" href="/icons8-processor-sci-fi-96.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=PT+Mono&family=Courier+Prime&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=PT+Mono&amp;display=swap" rel="stylesheet">
+<style id="theme-v2">
+:root {
+  --bg: #0d1117;
+  --card: #161b22;
+  --fg: #e6edf3;
+  --dim: #8b949e;
+  --line: #30363d;
+  --accent: #58a6ff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Inter", -apple-system, "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.masthead {
+  text-align: center;
+  font-size: clamp(30px, 6vw, 64px);
+  font-weight: 600;
+  letter-spacing: 4px;
+  padding: 56px 6vw 24px;
+  color: var(--fg);
+}
+
+.motto {
+  text-align: center;
+  font-size: 17px;
+  letter-spacing: 1.5px;
+  color: var(--dim);
+  padding-bottom: 26px;
+}
+
+.masthead-rule {
+  border-top: 1px solid var(--line);
+  margin: 0;
+}
+
+main {
+  position: relative;
+  overflow: hidden;
+  flex: 1;
+  padding: 44px 6vw 48px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+#rain-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.columns {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  width: 100%;
+  max-width: 1020px;
+}
+
+/* Цвета проектов */
+.col-lab   { --accent: #c4c4c4; --accent-soft: rgba(196,196,196,.30); }   /* серебристый */
+.col-manuf { --accent: #ffd700; --accent-soft: rgba(255,215,0,.30); }     /* золотистый */
+.col-media { --accent: #ff9fb2; --accent-soft: rgba(255,159,178,.30); }   /* розовый */
+
+.col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 26px 18px;
+  text-decoration: none;
+  color: var(--accent);
+  transition: border-color .2s;
+}
+
+.col:hover { border-color: var(--accent); }
+
+/* Старый ЭВМ */
+.evm {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.evm-monitor {
+  width: 100%;
+  border: 3px solid var(--accent);
+  border-radius: 5px 5px 2px 2px;
+  padding: 5px;
+  background: #060606;
+}
+
+.evm-screen {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  image-rendering: pixelated;
+  background: #050505;
+}
+
+.evm-base {
+  width: 58%;
+  border: 3px solid var(--accent);
+  border-top: none;
+  border-radius: 0 0 4px 4px;
+  padding: 5px 7px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #060606;
+}
+
+.evm-slots {
+  width: 55%;
+  height: 10px;
+  background: repeating-linear-gradient(to bottom,
+    var(--accent) 0 1px,
+    transparent 1px 4px);
+}
+
+.evm-led {
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
+  animation: led-blink 2.4s steps(1) infinite;
+}
+
+@keyframes led-blink {
+  0%, 78% { opacity: 1; }
+  79%, 100% { opacity: .25; }
+}
+
+.col-name {
+  text-align: center;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  line-height: 1.5;
+  margin-top: 22px;
+  color: var(--accent);
+}
+
+.soon {
+  margin-top: 16px;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  color: var(--accent);
+  font-size: 11px;
+  letter-spacing: 3px;
+  padding: 6px 18px;
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 16px 6vw;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--dim);
+  letter-spacing: 0.5px;
+}
+
+footer span:not(:last-child)::after {
+  content: "|";
+  margin-left: 8px;
+}
+
+.footer-link {
+  color: var(--dim);
+  text-decoration: none;
+  transition: color .2s;
+}
+
+.footer-link:visited,
+.footer-link:active {
+  color: var(--dim);
+}
+
+.footer-link:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+@media (max-width: 720px) {
+  .columns { grid-template-columns: 1fr; max-width: 380px; }
+  .masthead { padding-top: 40px; }
+}
+</style>
 </head>
 <body>
 
